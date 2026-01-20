@@ -1,36 +1,184 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+📈 Stock Market Dashboard - README
 
-## Getting Started
+A modern, real-time stock market dashboard built with Next.js 14 and Polygon.io API. Features interactive charts, company details, and real-time stock data.
 
-First, run the development server:
+🚀 Live Demo
+Demo Link Coming Soon
 
-```bash
+✨ Features
+🏠 Home Page
+📊 Company list with real-time prices
+
+📈 Interactive cards showing price changes
+
+📱 Fully responsive design
+
+🔄 Real-time data updates
+
+🏢 Company Detail Page
+📉 Interactive candlestick charts (30-day history)
+
+📊 Key financial metrics table
+
+📈 Volume charts
+
+🎨 Beautiful UI with Tailwind CSS
+
+🔧 Technical Features
+⚡ Next.js 14 with App Router
+
+🎯 TypeScript for type safety
+
+🔒 Secure API key management
+
+📡 Polygon.io API integration
+
+🎨 Tailwind CSS for styling
+
+📱 Fully responsive design
+
+⚡ Fast performance with caching
+
+📸 Screenshots
+1. Home Page - Company List
+https://./public/screenshots/home-page.png
+Home page showing company list with real-time stock prices
+
+2. Company Detail Page
+https://./public/screenshots/company-detail.png
+Interactive company detail page with charts and metrics
+
+🛠️ Installation
+Prerequisites
+Node.js 18+
+
+Polygon.io API key (Get it from polygon.io)
+
+npm or yarn
+
+Step 1: Clone the Repository
+bash
+git clone https://github.com/yourusername/stock-dashboard.git
+cd stock-dashboard
+Step 2: Install Dependencies
+bash
+npm install
+# or
+yarn install
+Step 3: Environment Setup
+Create a .env.local file in the root directory:
+
+env
+POLYGON_API_KEY=your_polygon_api_key_here
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+Step 4: Run Development Server
+bash
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Open http://localhost:3000 in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+📁 Project Structure
+text
+stock-dashboard/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx              # Home page
+│   │   ├── company/
+│   │   │   └── [symbol]/
+│   │   │       └── page.tsx      # Company detail page
+│   │   └── api/
+│   │       ├── stocks/
+│   │       │   ├── route.ts      # Stock list API
+│   │       │   └── [symbol]/
+│   │       │       └── route.ts  # Single stock API
+│   ├── components/
+│   │   ├── StockChart.tsx        # Chart component
+│   │   ├── CompanyCard.tsx       # Company card
+│   │   ├── StockTable.tsx        # Data table
+│   │   └── ui/
+│   │       └── Spinner.tsx       # Loading spinner
+│   ├── lib/
+│   │   ├── polygon.ts            # Polygon API wrapper
+│   │   └── fetcher.ts            # Fetch utilities
+│   └── types/
+│       └── index.ts              # TypeScript types
+├── public/
+│   ├── screenshots/              # Screenshot images
+│   └── favicon.ico
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── README.md
+🎯 API Integration
+Polygon.io Setup
+Sign up at polygon.io
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Get your free API key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add it to .env.local
 
-## Learn More
+Available Endpoints
+GET /api/stocks - Get all stocks
 
-To learn more about Next.js, take a look at the following resources:
+GET /api/stocks/[symbol] - Get single stock with history
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Example: GET /api/stocks/AAPL?history=true
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+📊 Data Features
+Real-time Stock Data
+Current price and changes
 
-## Deploy on Vercel
+Daily high/low
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Trading volume
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Market cap
+
+P/E ratio
+
+Dividend yield
+
+Chart Features
+30-day price history
+
+Candlestick charts
+
+Volume charts
+
+Interactive tooltips
+
+Responsive design
+
+🎨 Customization
+Add New Companies
+Edit src/lib/polygon.ts:
+
+typescript
+const symbols = ['AAPL', 'GOOGL', 'MSFT', 'TSLA', 'AMZN'];
+// Add more symbols as needed
+Change Styling
+Modify tailwind.config.ts:
+
+typescript
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        'stock-green': '#26a69a',
+        'stock-red': '#ef5350',
+      }
+    }
+  }
+}
+Chart Configuration
+Edit src/components/StockChart.tsx:
+
+typescript
+const chartOptions = {
+  // Customize chart colors and styles
+  upColor: '#10b981',
+  downColor: '#ef4444',
+  // ... other options
+};
