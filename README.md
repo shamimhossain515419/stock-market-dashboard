@@ -1,4 +1,8 @@
 📈 Stock Market Dashboard - README
+https://img.shields.io/badge/Next.js-14.0.0-black
+https://img.shields.io/badge/React-18.2.0-blue
+https://img.shields.io/badge/TypeScript-5.2.0-blue
+https://img.shields.io/badge/Polygon.io-API-green
 
 A modern, real-time stock market dashboard built with Next.js 14 and Polygon.io API. Features interactive charts, company details, and real-time stock data.
 
